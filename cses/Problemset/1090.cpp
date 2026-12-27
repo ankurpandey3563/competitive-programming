@@ -2,8 +2,8 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19714892/
-// Solved on: 2026-12-27T15:53:01.845Z
+// URL: https://cses.fi/problemset/result/19715091/
+// Solved on: 2026-12-27T16:22:51.107Z
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -25,7 +25,7 @@ void solve(vector<ll>& w,ll k){
         }
         
     }
-    cout<<sum1+sum2+1;
+    cout<<((i!=j)?(sum1+sum2):(sum1+sum2+1));
 }
 int main(){
     ll n;
