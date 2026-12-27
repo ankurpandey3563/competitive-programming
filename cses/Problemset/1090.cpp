@@ -2,13 +2,40 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19705822/
-// Solved on: 2026-12-26T12:49:18.089Z
+// URL: https://cses.fi/problemset/result/19714892/
+// Solved on: 2026-12-27T15:53:01.845Z
 
-input/code.cpp: In function 'void solve(std::vector<long long int>&, ll)':
-input/code.cpp:6:17: warning: comparison of integer expressions of different signedness: 'll' {aka 'long long int'} and 'std::vector<long long int>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
-    6 |     for(ll i=0;i<w.size();i++){
-      |                ~^~~~~~~~~
-input/code.cpp:7:38: warning: comparison of integer expressions of different signedness: 'll' {aka 'long long int'} and 'std::vector<long long int>::size_type' {aka 'long unsigned int'} [-Wsign-compare]
-    7 |         if(((w[i]+w[i+1])<=k)&& (i+1)<(w.size())){
-      |                                 ~~~~~^~~~~~~~~~~
+#include <bits/stdc++.h>
+using namespace std;
+using ll=long long;
+void solve(vector<ll>& w,ll k){
+    ll sum1=0;
+    ll sum2=0;
+    ll i=0;
+    ll j=w.size()-1;
+    while(j>i){
+        if((w[i]+w[j])<=k){
+            sum2++;
+            i++;
+            j--;
+        }
+        else{
+            j--;
+            sum1++;
+        }
+        
+    }
+    cout<<sum1+sum2+1;
+}
+int main(){
+    ll n;
+    ll x;
+    cin>>n>>x;
+    vector<ll> a(n);
+    for(ll i=0;i<n;i++){
+        cin>>a[i];
+    }
+    sort(a.begin(),a.end());
+    solve(a,x);
+    return 0;
+}
