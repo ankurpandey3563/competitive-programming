@@ -2,8 +2,8 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19738329/
-// Solved on: 2026-12-30T13:33:24.234Z
+// URL: https://cses.fi/problemset/result/19738383/
+// Solved on: 2026-12-30T13:37:55.885Z
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -13,7 +13,7 @@ void solve(vector<pair<ll,ll>>& v,ll y){
     ll j=(v.size()-1);
     while(i!=j){
         if((v[i].first+v[j].first)==y){
-            cout<<v[j].second<<" "<<v[i].second;
+            cout<<v[i].second+1<<" "<<v[j].second+1;
             break;
         }
         else if((v[i].first+v[j].first)>y){
