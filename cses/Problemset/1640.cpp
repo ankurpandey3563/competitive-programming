@@ -2,21 +2,21 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19738121/
-// Solved on: 2026-12-30T13:09:11.538Z
+// URL: https://cses.fi/problemset/result/19738329/
+// Solved on: 2026-12-30T13:33:24.234Z
 
 #include <bits/stdc++.h>
 using namespace std;
 using  ll=long long;
-void solve(vector<ll>& v,ll y){
+void solve(vector<pair<ll,ll>>& v,ll y){
     ll i=0;
     ll j=(v.size()-1);
     while(i!=j){
-        if((v[i]+v[j])==y){
-            cout<<i<<" "<<j;
+        if((v[i].first+v[j].first)==y){
+            cout<<v[j].second<<" "<<v[i].second;
             break;
         }
-        else if((v[i]+v[j])>y){
+        else if((v[i].first+v[j].first)>y){
             j--;
         }
         else{
@@ -33,17 +33,18 @@ int main() {
     ll n;
     ll x;
     cin>>n>>x;
-    vector<ll> val(n);
-    vector<ll> val_1;
+    vector<pair<ll,ll>> val(n);
+    vector<pair<ll,ll>> val_1;
     for(ll i=0;i<n;i++){
-        cin>>val[i];
+        cin>>val[i].first;
+        val[i].second=i;
     }
     sort(val.begin(),val.end());
     for(auto i:val){
-        if(i<x){
+        if(i.first<x){
             val_1.push_back(i);
         }
-        if(i>=x){
+        if(i.first>=x){
             break;
         }
     }
