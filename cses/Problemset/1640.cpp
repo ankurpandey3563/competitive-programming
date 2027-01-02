@@ -2,8 +2,8 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19738383/
-// Solved on: 2027-01-02T13:59:41.069Z
+// URL: https://cses.fi/problemset/result/19758897/
+// Solved on: 2027-01-02T14:01:43.556Z
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -23,7 +23,7 @@ void solve(vector<pair<ll,ll>>& v,ll y){
             i++;
         }
     }
-    if(i==j){
+    if((i==j)||(v.size())==0){
         cout<<"IMPOSSIBLE";
     }
 }
@@ -49,6 +49,6 @@ int main() {
         }
     }
     solve(val_1,x);
-
+ 
 return 0;
 }
