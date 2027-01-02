@@ -2,13 +2,14 @@
 // Platform: cses
 // Language: unknown
 // Verdict: ACCEPTED
-// URL: https://cses.fi/problemset/result/19758936/
-// Solved on: 2027-01-02T14:09:19.404Z
+// URL: https://cses.fi/problemset/result/19758966/
+// Solved on: 2027-01-02T14:14:40.500Z
 
 #include <bits/stdc++.h>
 using namespace std;
 using  ll=long long;
 void solve(vector<pair<ll,ll>>& v,ll y){
+    
     ll i=0;
     ll j=(v.size()-1);
     while(i!=j){
@@ -23,7 +24,7 @@ void solve(vector<pair<ll,ll>>& v,ll y){
             i++;
         }
     }
-    if((i==j)||((v.size())==0)){
+    if((i==j)){
         cout<<"IMPOSSIBLE";
     }
 }
@@ -48,7 +49,12 @@ int main() {
             break;
         }
     }
+    if((val_1.size())==0){
+        cout<<"IMPOSSIBLE";
+    }
+    else{
     solve(val_1,x);
+    }
  
 return 0;
 }
